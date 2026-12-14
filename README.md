@@ -22,23 +22,6 @@ A user-made patch tool that adds features to Olympus / OM SYSTEM Micro Four Thir
 
 ---
 
-## What's new in 0.5.0
-
-Changes since 0.4.8 (0.4.8a and 0.4.9 included).
-
-- **Tracking improvement (R77)** *(OM-1, OM-1 Mk2 port, OM-1 Mark II, OM-3)*: replaces 0.4.8's "tracking improvement test". Checked in the developer's own camera use.
-- **Panasonic Sync IS test** *(7 profiles)*: links Panasonic lens stabilisation with body stabilisation. Camera operation is unverified.
-- **Film camera viewfinder** *(6 profiles)*: the Back to Film screen on its own.
-- **Back to Film improvements**: half-turn winding and a winding lamp. Fixed ISO switching to Auto after a power cycle.
-- **Q-LUT creative dial**: opens Q-LUT from the OM-3 creative dial or the E-P7 profile switch.
-- **Port options**: EXIF model choice, LiveView/SH2 stability v4, and button unlock on the Mk2 port.
-- **Korean font**: bundled with the tool, so no other firmware file is needed. Rebuilt with Pretendard (SIL OFL).
-- **Fixes**: New UI value lists, the Super Control Panel WB shift cell (#74), E-M10 IV Q6/Q8 display (#78), and the OM-5 port front-dial direction.
-- **On hold**: Panasonic aperture ring on E-P7 and E-PL6 (field reports).
-- **Removed**: Quick Share photo transfer, and stock firmware download/save.
-
----
-
 ## Basic features
 
 **Windows (x64)** and **macOS (Apple Silicon, macOS 15.0+)** builds, with Korean and English UI.
@@ -57,12 +40,10 @@ Changes since 0.4.8 (0.4.8a and 0.4.9 included).
 
 ### Tracking improvement (4 profiles: TruePic X)
 *OM-1 (1.9), OM-1 Mk2 port (1.9), OM-1 Mark II (1.3), OM-3 (1.1)*
-- Replaces C-AF+TR tracking with a STAPLE tracker and a Sony α1 II-style tracking policy.
-- You must supply a **Sony α1 II 4.00 file** (`cpapp-b.bin`) yourself.
-  - Choose it when you export.
-  - Only 4,224 bytes of hash-checked coefficient tables are read from it.
+- Replaces C-AF+TR tracking with the improved tracker (STAPLE).
+- When you export, choose the reference file the app asks for. Only hash-checked coefficient tables are read from it.
 - **Subject detection off**: the improved tracker does the tracking.
-- **Subject detection on**: the stock OM detector leads, and the tracker only bridges short detection gaps.
+- **Subject detection on**: the stock OM detector finds and re-acquires the subject. If detection drops briefly, the improved tracker keeps following for up to 3 s. This part is not yet checked on a camera.
 - After three direct-read failures in a row, the green tracking dot goes off and stock tracking takes over.
 
 ### Firmware ports (2 profiles)
@@ -115,8 +96,8 @@ Changes since 0.4.8 (0.4.8a and 0.4.9 included).
   - S/M: the dial opens into the fast electronic range only when Hybrid is selected.
 - The last drive mode survives a power cycle.
 
-### Panasonic aperture ring support (25 profiles)
-*All except E-M5 (2.3). On hold on E-P7 and E-PL6 after field reports.*
+### Panasonic aperture ring support (24 profiles)
+*All except E-M5 (2.3) and E-PL6. E-PL6 is on hold after boot-loop reports.*
 - Lets Panasonic Leica / Lumix lenses with a physical aperture ring work in **A/M modes**.
 - Applies only in A/M, so turning the ring in P/S does not change exposure.
 
@@ -172,7 +153,7 @@ Changes since 0.4.8 (0.4.8a and 0.4.9 included).
 | E-M10 Mark II | `1.4` | - | O | O | - | - | - | - | - | - | Auto ISO min shutter |
 | E-M10 Mark I | `1.4` | - | O | O | - | - | - | - | - | - | Auto ISO min shutter |
 | PEN-F | `3.1` | - | O | O | - | - | - | - | - | - | - |
-| E-P7 | `1.1` | - | On hold | - | O | - | O | - | - | O | Button/exposure/menu pack, battery % |
+| E-P7 | `1.1` | - | O | - | O | - | O | - | - | O | Button/exposure/menu pack, battery % |
 | E-P5 | `1.8` | - | O | O | - | - | - | - | - | - | - |
 | E-PL9 | `1.1` | - | O | O | - | - | - | - | - | - | - |
 | E-PL8 | `1.1` | - | O | O | - | - | - | - | - | - | - |
@@ -187,14 +168,14 @@ IR white balance low range is supported on all 26 profiles.
 ## How to use
 
 1. Download `db firmware 0.5.0` for your OS from [Releases](../../releases).
-   - Windows (x64): `FirmwareStudio-0.5.0-R77-Windows.zip`
+   - Windows (x64): `FirmwareStudio-0.5.0-R78-Windows.zip`
      - Unzip it and run `db firmware 0.5.0.exe`.
      - The `_internal` folder next to it is required.
    - macOS (Apple Silicon, macOS 15.0+): `DBFirmware-macOS-AppleSilicon-0.5.0.zip`
      - Unsigned build: if Gatekeeper blocks it, right-click → Open.
 2. Choose the body profile and open the stock firmware file you prepared. Keep the original file safe.
 3. Tick the features you want, and set SD LUT / shutter sound / font options if needed.
-   - Tracking improvement asks for a Sony α1 II 4.00 file.
+   - Tracking improvement asks for a reference file when you export.
 4. Copy the generated `DCOLYMP/` folder to the root of a formatted SD card.
 5. Charge the battery fully, install through the SD card update, and do not power off until it finishes.
 6. After use, report results in the in-app feedback window (`?`) or on the [status page](https://db-firmware-support.vercel.app). It helps track every body.
